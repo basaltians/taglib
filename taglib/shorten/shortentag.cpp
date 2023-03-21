@@ -50,6 +50,11 @@ String Shorten::Tag::artist() const
   return String();
 }
 
+String Shorten::Tag::albumArtist() const
+{
+  return String();
+}
+
 String Shorten::Tag::album() const
 {
   return String();
@@ -80,6 +85,10 @@ void Shorten::Tag::setTitle(const String &)
 }
 
 void Shorten::Tag::setArtist(const String &)
+{
+}
+
+void Shorten::Tag::setAlbumArtist(const String &)
 {
 }
 

@@ -118,6 +118,12 @@ String APE::Tag::album() const
   return val.isEmpty() ? String() : joinTagValues(val.values());
 }
 
+String APE::Tag::albumArtist() const
+{
+  Item val = d->itemListMap.value("ALBUMARTIST");
+  return val.isEmpty() ? String() : joinTagValues(val.values());
+}
+
 String APE::Tag::comment() const
 {
   Item val = d->itemListMap.value("COMMENT");
@@ -155,6 +161,11 @@ void APE::Tag::setArtist(const String &s)
 void APE::Tag::setAlbum(const String &s)
 {
   addValue("ALBUM", s, true);
+}
+
+void APE::Tag::setAlbumArtist(const String &s)
+{
+  addValue("ALBUMARTIST", s, true);
 }
 
 void APE::Tag::setComment(const String &s)

@@ -71,6 +71,11 @@ namespace TagLib {
       String album() const override;
 
       /*!
+       * Not supported by module files.  Therefore always returns an empty string.
+       */
+      String albumArtist() const override;
+
+      /*!
        * Returns the track comment derived from the instrument/sample/pattern
        * names; if no comment is present in the tag an empty string will be
        * returned.
@@ -120,6 +125,11 @@ namespace TagLib {
        * Not supported by module files and therefore ignored.
        */
       void setAlbum(const String &album) override;
+
+      /*!
+       * Not supported by module files and therefore ignored.
+       */
+      void setAlbumArtist(const String &albumArtist);
 
       /*!
        * Sets the comment to \a comment.  If \a comment is an empty string then

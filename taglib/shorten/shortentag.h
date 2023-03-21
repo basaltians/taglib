@@ -60,6 +60,11 @@ namespace TagLib {
       /*!
        * Not supported by Shorten files.  Therefore always returns an empty string.
        */
+      String albumArtist() const override;
+
+      /*!
+       * Not supported by Shorten files.  Therefore always returns an empty string.
+       */
       String album() const override;
 
       /*!
@@ -91,6 +96,11 @@ namespace TagLib {
        * Not supported by Shorten files and therefore ignored.
        */
       void setArtist(const String &artist) override;
+
+      /*!
+       * Not supported by Shorten files and therefore ignored.
+       */
+      void setAlbumArtist(const String &albumArtist) override;
 
       /*!
        * Not supported by Shorten files and therefore ignored.

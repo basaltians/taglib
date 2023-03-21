@@ -115,6 +115,7 @@ namespace TagLib {
       String title() const override;
       String artist() const override;
       String album() const override;
+      String albumArtist() const override;
       String comment() const override;
       String genre() const override;
       unsigned int year() const override;
@@ -123,6 +124,7 @@ namespace TagLib {
       void setTitle(const String &s) override;
       void setArtist(const String &s) override;
       void setAlbum(const String &s) override;
+      void setAlbumArtist(const String &s) override;
       void setComment(const String &s) override;
       void setGenre(const String &s) override;
       void setYear(unsigned int i) override;

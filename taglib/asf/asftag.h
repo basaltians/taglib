@@ -71,6 +71,12 @@ namespace TagLib {
       String album() const override;
 
       /*!
+       * Returns the album artist name; if no album artist is present in the tag
+       * an empty string will be returned.
+       */
+      String albumArtist() const override;
+
+      /*!
        * Returns the track comment.
        */
       String comment() const override;
@@ -118,6 +124,12 @@ namespace TagLib {
        * cleared.
        */
       void setAlbum(const String &value) override;
+
+      /*!
+       * Sets the album artist to \a value.  If \a value is an empty string then this
+       * value will be cleared.
+       */
+      void setAlbumArtist(const String &value) override;
 
       /*!
        * Sets the comment to \a value.

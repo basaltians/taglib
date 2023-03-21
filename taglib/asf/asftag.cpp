@@ -82,6 +82,14 @@ String ASF::Tag::album() const
   return String();
 }
 
+String ASF::Tag::albumArtist() const
+{
+  if(d->attributeListMap.contains("WM/AlbumArtist"))
+    return joinTagValues(
+      attributeListToStringList(d->attributeListMap.value("WM/AlbumArtist")));
+  return String();
+}
+
 String ASF::Tag::copyright() const
 {
   return d->copyright;
@@ -153,6 +161,11 @@ void ASF::Tag::setRating(const String &value)
 void ASF::Tag::setAlbum(const String &value)
 {
   setAttribute("WM/AlbumTitle", value);
+}
+
+void ASF::Tag::setAlbumArtist(const String &value)
+{
+  setAttribute("WM/AlbumArtist", value);
 }
 
 void ASF::Tag::setGenre(const String &value)
