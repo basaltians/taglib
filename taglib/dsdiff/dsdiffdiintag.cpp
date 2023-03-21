@@ -63,6 +63,11 @@ String DSDIFF::DIIN::Tag::album() const
   return String();
 }
 
+String DSDIFF::DIIN::Tag::albumArtist() const
+{
+  return String();
+}
+
 String DSDIFF::DIIN::Tag::comment() const
 {
   return String();
@@ -96,6 +101,11 @@ void DSDIFF::DIIN::Tag::setArtist(const String &artist)
 void DSDIFF::DIIN::Tag::setAlbum(const String &)
 {
   debug("DSDIFF::DIIN::Tag::setAlbum() -- Ignoring unsupported tag.");
+}
+
+void DSDIFF::DIIN::Tag::setAlbumArtist(const String &)
+{
+  debug("DSDIFF::DIIN::Tag::setAlbumArtist() -- Ignoring unsupported tag.");
 }
 
 void DSDIFF::DIIN::Tag::setComment(const String &)

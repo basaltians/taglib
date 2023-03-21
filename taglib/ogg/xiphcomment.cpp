@@ -81,6 +81,23 @@ String Ogg::XiphComment::album() const
   return val.isEmpty() ? String() : joinTagValues(val);
 }
 
+String Ogg::XiphComment::albumArtist() const
+{
+  StringList val = d->fieldListMap.value("ALBUMARTIST");
+  if(!val.isEmpty())
+    return joinTagValues(val);
+
+  val = d->fieldListMap.value("ALBUM ARTIST");
+  if(!val.isEmpty())
+    return joinTagValues(val);
+
+  val = d->fieldListMap.value("ALBUM_ARTIST");
+  if(!val.isEmpty())
+    return joinTagValues(val);
+
+  return String();
+}
+
 String Ogg::XiphComment::comment() const
 {
   StringList val = d->fieldListMap.value("DESCRIPTION");
@@ -139,6 +156,11 @@ void Ogg::XiphComment::setArtist(const String &s)
 void Ogg::XiphComment::setAlbum(const String &s)
 {
   addField("ALBUM", s);
+}
+
+void Ogg::XiphComment::setAlbumArtist(const String &s)
+{
+  addField("ALBUMARTIST", s);
 }
 
 void Ogg::XiphComment::setComment(const String &s)

@@ -65,6 +65,11 @@ namespace TagLib {
         /*!
          * Not supported.  Therefore always returns String().
          */
+        String albumArtist() const override;
+
+        /*!
+         * Not supported.  Therefore always returns String().
+         */
         String comment() const override;
 
         /*!
@@ -98,6 +103,11 @@ namespace TagLib {
          * Not supported and therefore ignored.
          */
         void setAlbum(const String &album) override;
+
+        /*!
+         * Not supported and therefore ignored.
+         */
+        void setAlbumArtist(const String &albumArtist) override;
 
         /*!
          * Not supported and therefore ignored.

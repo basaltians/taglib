@@ -45,6 +45,7 @@ bool Tag::isEmpty() const
   return title().isEmpty() &&
          artist().isEmpty() &&
          album().isEmpty() &&
+         albumArtist().isEmpty() &&
          comment().isEmpty() &&
          genre().isEmpty() &&
          year() == 0 &&
@@ -60,6 +61,8 @@ PropertyMap Tag::properties() const
     map["ARTIST"].append(artist());
   if(!album().isEmpty())
     map["ALBUM"].append(album());
+  if(!albumArtist().isEmpty())
+    map["ALBUMARTIST"].append(albumArtist());
   if(!comment().isEmpty())
     map["COMMENT"].append(comment());
   if(!genre().isEmpty())
@@ -98,6 +101,12 @@ PropertyMap Tag::setProperties(const PropertyMap &origProps)
     oneValueSet.append("ALBUM");
   } else
     setAlbum(String());
+
+  if(props.contains("ALBUMARTIST")) {
+    setAlbumArtist(props["ALBUMARTIST"].front());
+    oneValueSet.append("ALBUMARTIST");
+  } else
+    setAlbumArtist(String());
 
   if(props.contains("COMMENT")) {
     setComment(props["COMMENT"].front());
@@ -167,6 +176,7 @@ void Tag::duplicate(const Tag *source, Tag *target, bool overwrite) // static
     target->setTitle(source->title());
     target->setArtist(source->artist());
     target->setAlbum(source->album());
+    target->setAlbumArtist(source->albumArtist());
     target->setComment(source->comment());
     target->setGenre(source->genre());
     target->setYear(source->year());
@@ -179,6 +189,8 @@ void Tag::duplicate(const Tag *source, Tag *target, bool overwrite) // static
       target->setArtist(source->artist());
     if(target->album().isEmpty())
       target->setAlbum(source->album());
+    if(target->albumArtist().isEmpty())
+      target->setAlbumArtist(source->albumArtist());
     if(target->comment().isEmpty())
       target->setComment(source->comment());
     if(target->genre().isEmpty())
